@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9/11 and Its Aftermath — Sheltered Intermediate</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5f0e8;
+    --aged: #e8e0cc;
+    --red: #b91c1c;
+    --blue: #1e3a5f;
+    --gold: #c9a84c;
+    --muted: #6b6355;
+    --border: #c8bfa8;
+    --section-bg: #ffffff;
+    --highlight: #fff3cd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .masthead {
+    background: var(--blue);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead-hero {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+    opacity: 0.72;
+  }
+  .masthead-text {
+    padding: 1.6rem 2rem 1.8rem;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.03) 2px,
+      rgba(255,255,255,0.03) 4px
+    );
+  }
+  .masthead-inner { position: relative; max-width: 860px; margin: 0 auto; }
+  .masthead-date {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.5rem;
+  }
+  .masthead h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 0.4rem;
+  }
+  .masthead h1 span { color: var(--gold); }
+  .masthead-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+  }
+  .masthead-meta {
+    margin-top: 1.2rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* NAME BAR */
+  .name-bar {
+    background: var(--aged);
+    border-bottom: 2px solid var(--border);
+    padding: 0.9rem 2rem;
+  }
+  .name-bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .name-bar label {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .name-bar input {
+    flex: 1;
+    min-width: 160px;
+    border: none;
+    border-bottom: 2px solid var(--border);
+    background: transparent;
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    padding: 0.2rem 0.4rem;
+    color: var(--ink);
+    outline: none;
+  }
+  .name-bar input:focus { border-bottom-color: var(--blue); }
+
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 2rem; }
+
+  /* SECTIONS */
+  .section {
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header.red { background: var(--red); color: white; }
+  .section-header.blue { background: var(--blue); color: white; }
+  .section-header.gold { background: var(--gold); color: var(--ink); }
+  .section-header.dark { background: #2c2c2c; color: white; }
+  .section-header.slate { background: #475569; color: white; }
+  .section-header.forest { background: #1e4d2b; color: white; }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    opacity: 0.5;
+    line-height: 1;
+    min-width: 2rem;
+  }
+  .section-title-block { flex: 1; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 0.1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .section-time {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+    white-space: nowrap;
+    font-style: italic;
+  }
+
+  .section-body { padding: 1.4rem 1.5rem; }
+
+  .prompt {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.75rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: #fefdfb;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--blue); }
+
+  /* BRAINSTORM GRID */
+  .brainstorm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+  .brainstorm-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .brainstorm-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--red);
+    min-width: 1.4rem;
+    line-height: 1.4;
+  }
+  .brainstorm-item input {
+    flex: 1;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+    padding: 0.15rem 0.3rem;
+    color: var(--ink);
+    outline: none;
+  }
+  .brainstorm-item input:focus { border-bottom-color: var(--blue); }
+
+  /* VIDEO BOX */
+  .video-box {
+    background: #1a1a1a;
+    border-radius: 2px;
+    padding: 1.5rem;
+    color: white;
+    margin-bottom: 1rem;
+  }
+  .video-box p { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 0.6rem; }
+  .video-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+
+  /* PRIMARY SOURCE */
+  .source-box {
+    background: #fffbf0;
+    border-left: 4px solid var(--gold);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.93rem;
+  }
+  .source-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .source-text {
+    font-style: italic;
+    line-height: 1.7;
+    color: #3a3028;
+  }
+  .source-cite {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-style: normal;
+  }
+
+  /* GRIEVANCES TABLE */
+  .grievance-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+  .grievance-table th {
+    background: var(--blue);
+    color: white;
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    font-weight: 600;
+    font-family: 'Source Serif 4', serif;
+    letter-spacing: 0.03em;
+  }
+  .grievance-table td {
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .grievance-table tr:nth-child(even) td { background: #faf8f4; }
+  .grievance-table td:first-child { font-weight: 600; color: var(--blue); width: 35%; }
+
+  /* DISCUSSION BOX */
+  .discussion-prompt {
+    background: var(--highlight);
+    border: 1px solid #e6c94a;
+    border-radius: 2px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+  .discussion-prompt strong { color: var(--red); }
+
+
+
+  /* PATRIOT ACT */
+  .provision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .provision-card {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.9rem 1rem;
+    background: #fefdfb;
+  }
+  .provision-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--blue);
+    margin-bottom: 0.4rem;
+  }
+  .provision-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.5; }
+
+  /* SCALE */
+  .scale-container { margin: 1rem 0; }
+  .scale-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+    font-style: italic;
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+  .scale-value {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-top: 0.3rem;
+  }
+
+  /* EXIT TICKET */
+  .exit-box {
+    background: var(--blue);
+    color: white;
+    padding: 1.2rem 1.4rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .exit-box p { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+  .exit-box textarea {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.3);
+    color: white;
+    margin-top: 0.8rem;
+  }
+  .exit-box textarea::placeholder { color: rgba(255,255,255,0.4); }
+  .exit-box textarea:focus { border-color: rgba(255,255,255,0.7); }
+
+  /* AUTOSAVE */
+  .save-bar {
+    position: fixed;
+    bottom: 1.2rem;
+    right: 1.5rem;
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    z-index: 100;
+  }
+  .save-status {
+    background: rgba(30,58,95,0.9);
+    color: white;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .save-status.visible { opacity: 1; }
+  .btn {
+    padding: 0.5rem 1.1rem;
+    border: none;
+    border-radius: 3px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-pdf { background: var(--red); color: white; }
+  .btn-pdf:hover { background: #991b1b; }
+
+  /* PRINT / PDF */
+  /* SHELTERED SUPPORTS */
+  .word-bank {
+    background: #fff8e1;
+    border: 2px dashed #f9a825;
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+  }
+  .word-bank-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #e65100;
+    margin-bottom: 0.4rem;
+  }
+  .word-bank-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .wb-word {
+    background: white;
+    border: 1px solid #f9a825;
+    border-radius: 3px;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+    color: #333;
+    font-weight: 500;
+  }
+  .stem {
+    font-size: 0.82rem;
+    color: #1e3a5f;
+    font-style: italic;
+    margin-bottom: 0.3rem;
+    padding-left: 0.5rem;
+    border-left: 3px solid #c9a84c;
+  }
+  .vocab-gloss {
+    font-size: 0.8rem;
+    color: #555;
+    background: #f0f4ff;
+    border-left: 3px solid #1e3a5f;
+    padding: 0.2rem 0.6rem;
+    margin: 0.1rem 0 0.5rem 0;
+    font-style: italic;
+  }
+  .key-word { font-weight: 700; color: var(--blue); }
+  .simplified-note {
+    background: #e8f5e9;
+    border-left: 4px solid #388e3c;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.82rem;
+    color: #1b5e20;
+    margin-bottom: 0.8rem;
+    border-radius: 0 3px 3px 0;
+  }
+
+  @media print {
+    .save-bar { display: none; }
+    body { background: white; font-size: 13px; }
+    .section { break-inside: avoid; box-shadow: none; }
+    main { padding: 0.5rem; }
+    .masthead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .grievance-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* TIMELINE */
+  .timeline { margin: 1rem 0; }
+  .timeline-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.6rem;
+  }
+  .timeline-item-header {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .timeline-date {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--red);
+    min-width: 80px;
+    padding-top: 0.1rem;
+    flex-shrink: 0;
+  }
+  .timeline-content { flex: 1; font-size: 0.92rem; line-height: 1.5; }
+  .timeline-content strong { color: var(--blue); }
+  .timeline-img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+  /* BIN LADEN PORTRAIT */
+  .bio-img {
+    float: right;
+    width: 200px;
+    margin: 0 0 1rem 1.4rem;
+    border-radius: 2px;
+    border: 2px solid var(--border);
+    display: block;
+    object-fit: cover;
+  }
+  .bio-clearfix::after { content:''; display:table; clear:both; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1rem 0;
+  }
+
+  .helper-text {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  .score-banner {
+    background: var(--blue);
+    color: white;
+    padding: 0.9rem 1.4rem;
+    font-family: 'Playfair Display', serif;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .score-main { font-size: 1.3rem; font-weight: 700; }
+  .score-detail {
+    font-size: 0.8rem; opacity: 0.78;
+    font-family: 'Source Serif 4', serif; font-style: italic;
+  }
+  .score-banner.incomplete { background: #7a3500; }
+  @media screen { .score-banner { display: none; } }
+  /* SHELTERED SUPPORTS */
+  .word-bank {
+    background: #fff8e1;
+    border: 2px dashed #f9a825;
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+  }
+  .word-bank-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #e65100;
+    margin-bottom: 0.4rem;
+  }
+  .word-bank-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .wb-word {
+    background: white;
+    border: 1px solid #f9a825;
+    border-radius: 3px;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+    color: #333;
+    font-weight: 500;
+  }
+  .stem {
+    font-size: 0.82rem;
+    color: #1e3a5f;
+    font-style: italic;
+    margin-bottom: 0.3rem;
+    padding-left: 0.5rem;
+    border-left: 3px solid #c9a84c;
+  }
+  .vocab-gloss {
+    font-size: 0.8rem;
+    color: #555;
+    background: #f0f4ff;
+    border-left: 3px solid #1e3a5f;
+    padding: 0.2rem 0.6rem;
+    margin: 0.1rem 0 0.5rem 0;
+    font-style: italic;
+  }
+  .key-word { font-weight: 700; color: var(--blue); }
+  .simplified-note {
+    background: #e8f5e9;
+    border-left: 4px solid #388e3c;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.82rem;
+    color: #1b5e20;
+    margin-bottom: 0.8rem;
+    border-radius: 0 3px 3px 0;
+  }
+
+  @media print {
+    .score-banner { display: flex !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <img src="https://raw.githubusercontent.com/mdhallman-bot/9-11/main/9-11.jpg" alt="September 11, 2001" class="masthead-hero">
+  <div class="masthead-text">
+  <div class="masthead-inner">
+    <div class="masthead-date">Unit 9 · Modern America</div>
+    <h1>September 11, 2001<br><span>and Its Aftermath</span></h1>
+    <div class="masthead-sub">From the reasons for the attack to the surveillance state</div>
+    <div class="masthead-meta">
+      <span class="meta-pill">US History</span>
+      <span class="meta-pill">100 Minutes</span>
+      <span class="meta-pill">Sheltered Intermediate</span>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="name-bar">
+  <div class="name-bar-inner">
+    <label>Name</label>
+    <input type="text" id="studentName" placeholder="First and Last Name" autocomplete="off">
+    <label>Period</label>
+    <input type="text" id="period" placeholder="—" style="max-width:80px;" autocomplete="off">
+    <label>Date</label>
+    <input type="text" id="dateField" placeholder="—" style="max-width:110px;" autocomplete="off">
+  </div>
+</div>
+
+<main>
+
+  <div class="score-banner" id="scoreBanner"><span class="score-main" id="scoreMain"></span><span class="score-detail" id="scoreDetail"></span></div>
+
+  <!-- SECTION 1: OPENING BRAINSTORM -->
+  <div class="section">
+    <div class="section-header red">
+      <div class="section-num">1</div>
+      <div class="section-title-block">
+        <div class="section-label">Opening · 10 minutes</div>
+        <div class="section-title">What Do You Already Know?</div>
+      </div>
+      <div class="section-time">~10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="simplified-note">📖 Think about what you already know. There are no wrong answers right now. We are looking at where we start.</div>
+
+      <p style="font-weight:600; font-size:0.92rem; margin-bottom:0.4rem; color:var(--blue);">Question: Why did Osama bin Laden attack the United States on September 11, 2001?</p>
+      <p class="helper-text">Write 1–2 ideas. It is okay if you are not sure.</p>
+
+      <div class="word-bank">
+        <div class="word-bank-label">💡 Word Bank — use these words to help you</div>
+        <div class="word-bank-words">
+          <span class="wb-word">angry</span>
+          <span class="wb-word">religion</span>
+          <span class="wb-word">politics</span>
+          <span class="wb-word">war</span>
+          <span class="wb-word">power</span>
+          <span class="wb-word">government</span>
+          <span class="wb-word">land</span>
+          <span class="wb-word">money</span>
+          <span class="wb-word">afraid</span>
+          <span class="wb-word">I don't know</span>
+        </div>
+      </div>
+
+      <div class="brainstorm-grid">
+        <div class="brainstorm-item"><span class="brainstorm-num">1.</span><input type="text" id="b1" placeholder="I think he attacked because…"></div>
+        <div class="brainstorm-item"><span class="brainstorm-num">2.</span><input type="text" id="b2" placeholder="Maybe it was because…"></div>
+        <div class="brainstorm-item"><span class="brainstorm-num">3.</span><input type="text" id="b3" placeholder="Another idea…"></div>
+        <div class="brainstorm-item"><span class="brainstorm-num">4.</span><input type="text" id="b4" placeholder="Or maybe…"></div>
+      </div>
+
+      <hr class="divider">
+      <p class="prompt" style="margin-bottom:0.4rem;">Where did you hear about 9/11? (check all that apply)</p>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.8rem;">
+        <label style="font-size:0.88rem;"><input type="checkbox" id="src_family"> My family told me</label>
+        <label style="font-size:0.88rem;"><input type="checkbox" id="src_school"> School / another class</label>
+        <label style="font-size:0.88rem;"><input type="checkbox" id="src_news"> News or social media</label>
+        <label style="font-size:0.88rem;"><input type="checkbox" id="src_movies"> Movies or TV</label>
+        <label style="font-size:0.88rem;"><input type="checkbox" id="src_notsure"> I am not sure</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: VIDEO -->
+  <div class="section">
+    <div class="section-header dark">
+      <div class="section-num">2</div>
+      <div class="section-title-block">
+        <div class="section-label">Video · ~10 minutes</div>
+        <div class="section-title">September 11, 2001 — Witness to History</div>
+      </div>
+      <div class="section-time">~10 min</div>
+    </div>
+    <div class="section-body">
+      <div class="video-box">
+        <p style="margin-bottom:0.4rem;">Your teacher will play this video in class. If you were absent, watch it on your own before completing the questions below.</p>
+        <div class="video-title" style="margin-bottom:0.6rem;">📽 "9/11, 2001 As It Happened" — The Sydney Morning Herald &amp; The Age</div>
+        <p style="margin-bottom:1rem; color:rgba(255,255,255,0.6); font-size:0.85rem;">Extraordinary footage captured by news networks, eyewitnesses, and people on the scene. ~10 minutes.</p>
+        <a href="https://www.youtube.com/watch?v=d2wVb_AILso" target="_blank"
+          style="display:inline-flex; align-items:center; gap:0.6rem; background:var(--red); color:white; text-decoration:none; padding:0.65rem 1.3rem; border-radius:3px; font-family:'Source Serif 4',serif; font-size:0.92rem; font-weight:600; letter-spacing:0.03em; transition:background 0.2s;"
+          onmouseover="this.style.background='#991b1b'" onmouseout="this.style.background='var(--red)'">
+          ▶ &nbsp;Watch on YouTube
+        </a>
+        <p style="margin-top:0.8rem; font-size:0.78rem; color:rgba(255,255,255,0.45);">Opens in a new tab. Return here to complete your notes.</p>
+      </div>
+
+      <div class="simplified-note">📺 Watch carefully. You do not need to write full sentences. Short answers are okay.</div>
+
+      <p style="font-weight:600; font-size:0.88rem; margin-bottom:0.3rem; color:var(--blue);">What did I see? (events, people, places)</p>
+      <p class="stem">I saw… &nbsp;/&nbsp; There was… &nbsp;/&nbsp; I noticed…</p>
+      <textarea id="video_events" rows="3" placeholder="I saw…"></textarea>
+
+      <p style="font-weight:600; font-size:0.88rem; margin: 0.8rem 0 0.3rem; color:var(--blue);">How did this make me feel? What surprised me?</p>
+      <p class="stem">I felt… because… &nbsp;/&nbsp; I was surprised that…</p>
+      <textarea id="video_reaction" rows="3" placeholder="I felt…"></textarea>
+
+      <p style="font-weight:600; font-size:0.88rem; margin: 0.8rem 0 0.3rem; color:var(--blue);">One question I have after watching:</p>
+      <p class="stem">I wonder… &nbsp;/&nbsp; I want to know…</p>
+      <textarea id="video_question" rows="2" placeholder="I wonder…"></textarea>
+    </div>
+  </div>
+
+  <!-- SECTION 3: WHY DID HE ATTACK -->
+  <div class="section">
+    <div class="section-header blue">
+      <div class="section-num">3</div>
+      <div class="section-title-block">
+        <div class="section-label">Primary Source Analysis · 25 minutes</div>
+        <div class="section-title">Why Did Bin Laden Attack the United States?</div>
+      </div>
+      <div class="section-time">~25 min</div>
+    </div>
+    <div class="section-body">
+
+      <div class="discussion-prompt">
+        <strong>Important idea:</strong> Understanding <em>why</em> someone did something is NOT the same as agreeing with it. Historians study the reasons behind terrible events. Your job is to <em>understand</em> — not to agree.
+      </div>
+
+      <p style="font-weight:600; margin-bottom:0.5rem; color:var(--blue);">Background: Why Did Bin Laden Attack?</p>
+      <div class="vocab-gloss"><span class="key-word">Osama bin Laden</span> = the leader of al-Qaeda, the group that planned the 9/11 attacks</div>
+      <div class="vocab-gloss"><span class="key-word">fatwa</span> = a formal statement in Islam, like an official announcement or declaration</div>
+      <div class="vocab-gloss"><span class="key-word">grievance</span> = a complaint; something you are angry about</div>
+      <div class="vocab-gloss"><span class="key-word">foreign policy</span> = decisions a country makes about other countries</div>
+      <p style="font-size:0.92rem; margin-bottom:1rem;">Osama bin Laden wrote and said publicly why he attacked the United States. His reasons were specific — not just "he hated America" — but complaints about things the US government did. Read the short excerpts (pieces) below.</p>
+      <img src="https://raw.githubusercontent.com/mdhallman-bot/9-11/main/bin-laden.jpg" alt="Osama bin Laden" style="width:100%; max-height:300px; object-fit:cover; object-position:center top; border-radius:2px; border:1px solid var(--border); display:block; margin-bottom:1rem;">
+
+      <div class="source-box">
+        <div class="source-label">Primary Source A — Bin Laden's 1998 Statement (Declaration of War)</div>
+        <div class="source-text">
+          "For over seven years the United States has been <span style="background:#ffe082; padding:0 2px;">occupying</span> the lands of Islam in the holiest of places, the Arabian Peninsula, <span style="background:#ffe082; padding:0 2px;">plundering</span> its riches, <span style="background:#ffe082; padding:0 2px;">dictating</span> to its rulers, <span style="background:#ffe082; padding:0 2px;">humiliating</span> its people..."
+        </div>
+        <div class="source-cite">— Osama bin Laden, February 23, 1998</div>
+        <div style="margin-top:0.6rem; display:grid; grid-template-columns:1fr 1fr; gap:0.3rem; font-size:0.8rem;">
+          <div style="background:#fff8e1; padding:0.2rem 0.5rem; border-radius:2px;"><strong>occupying</strong> = having soldiers in another country's land</div>
+          <div style="background:#fff8e1; padding:0.2rem 0.5rem; border-radius:2px;"><strong>plundering</strong> = taking resources (like oil) for yourself</div>
+          <div style="background:#fff8e1; padding:0.2rem 0.5rem; border-radius:2px;"><strong>dictating</strong> = telling leaders what to do</div>
+          <div style="background:#fff8e1; padding:0.2rem 0.5rem; border-radius:2px;"><strong>humiliating</strong> = making people feel ashamed or powerless</div>
+        </div>
+      </div>
+
+      <div class="source-box">
+        <div class="source-label">Primary Source B — Bin Laden's "Letter to America" (2002) — Key Sentences</div>
+        <div class="source-text" style="font-size:0.9rem;">
+          <p style="margin-bottom:0.5rem;">🔹 "You have <strong>starved the Muslims of Iraq</strong>, where children die every day."</p>
+          <p style="margin-bottom:0.5rem;">🔹 "You have <strong>supported the Jews</strong> in their idea that Jerusalem is their eternal capital."</p>
+          <p style="margin-bottom:0.5rem;">🔹 "You <strong>separate religion from your policies</strong>."</p>
+        </div>
+        <div class="source-cite">— Osama bin Laden, "Letter to America," November 2002</div>
+      </div>
+
+      <p style="font-weight:600; margin-bottom:0.6rem; color:var(--blue);">Bin Laden's Four Main Grievances — Explained</p>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0.8rem;">These are the reasons he stated most consistently. Read each one carefully.</p>
+
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.6rem; font-style:italic;">Read each reason bin Laden gave. Each one is a complaint about something the US government did.</p>
+      <table class="grievance-table">
+        <thead>
+          <tr>
+            <th>Reason #</th>
+            <th>What Bin Laden Said (in simple words)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. US Soldiers in Saudi Arabia</td>
+            <td>After a war in 1991, the US kept soldiers in Saudi Arabia. Bin Laden said this land was holy to Muslims. He did not want US soldiers there.</td>
+          </tr>
+          <tr>
+            <td>2. US Support for Israel</td>
+            <td>The US gave money and weapons to Israel. Bin Laden said this hurt Palestinian people who also lived in that land.</td>
+          </tr>
+          <tr>
+            <td>3. US Support for Arab Leaders</td>
+            <td>The US supported some Arab governments that bin Laden believed were corrupt and not truly Islamic.</td>
+          </tr>
+          <tr>
+            <td>4. Suffering in Iraq</td>
+            <td>After the 1991 war, the US supported rules that stopped food and medicine from going to Iraq. Bin Laden said Iraqi children were dying.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr class="divider">
+
+      <p style="font-weight:600; font-size:0.92rem; margin-bottom:0.5rem; color:var(--blue);">Questions</p>
+
+      <div class="word-bank">
+        <div class="word-bank-label">💡 Word Bank</div>
+        <div class="word-bank-words">
+          <span class="wb-word">soldiers</span><span class="wb-word">religion</span><span class="wb-word">Israel</span>
+          <span class="wb-word">Iraq</span><span class="wb-word">Saudi Arabia</span><span class="wb-word">surprised</span>
+          <span class="wb-word">angry</span><span class="wb-word">wrong</span><span class="wb-word">political</span>
+        </div>
+      </div>
+
+      <p class="prompt">1. Which reason surprised you the most? Why?</p>
+      <p class="stem">I was most surprised by reason # ___ because…</p>
+      <textarea id="analysis1" rows="3" placeholder="I was most surprised by…"></textarea>
+
+      <p class="prompt" style="margin-top:0.8rem;">2. Look at your brainstorm from Section 1. Were your ideas correct? What did you get right? What did you miss?</p>
+      <p class="stem">In my brainstorm, I said… &nbsp;/&nbsp; I was right about… &nbsp;/&nbsp; I did not know that…</p>
+      <textarea id="analysis2" rows="3" placeholder="In my brainstorm I said… I was right / wrong about…"></textarea>
+
+      <p class="prompt" style="margin-top:0.8rem;">3. After 9/11, some leaders said bin Laden attacked "because he hates freedom." Look at the 4 reasons in the table. Is that a good explanation? Use one reason from the table as evidence.</p>
+      <p class="stem">I think "he hates freedom" is / is not a good explanation because… &nbsp;/&nbsp; The table shows that he was actually angry about…</p>
+      <textarea id="analysis3" rows="4" placeholder="I think that explanation is… because the table shows…"></textarea>
+
+      <div class="discussion-prompt" style="margin-top:1rem;">
+        <strong>Class discussion:</strong> Can you understand <em>why</em> someone did something terrible without agreeing with it? Give an example from your own life or from history.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4: US RESPONSE -->
+  <div class="section">
+    <div class="section-header slate">
+      <div class="section-num">4</div>
+      <div class="section-title-block">
+        <div class="section-label">US Response · 15 minutes</div>
+        <div class="section-title">The War on Terror Begins</div>
+      </div>
+      <div class="section-time">~15 min</div>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:1rem;">The United States responded to 9/11 with a series of rapid military and political decisions. These decisions shaped American foreign policy for the next two decades — and are still felt today.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-item-header">
+            <div class="timeline-date">Sept 14, 2001</div>
+            <div class="timeline-content"><strong>Congress authorizes war</strong> — Congress voted to give the President power to use the military against those responsible for 9/11. Almost everyone voted yes. Only one person voted no.</div>
+          </div>
+          <img src="https://raw.githubusercontent.com/mdhallman-bot/9-11/main/house-authorization-afghanistan.png" alt="House Authorization vote" class="timeline-img">
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item-header">
+            <div class="timeline-date">Oct 7, 2001</div>
+            <div class="timeline-content"><strong>US invades Afghanistan</strong> — The US sent soldiers to Afghanistan to find al-Qaeda and remove the Taliban government that was protecting them. The war lasted 20 years and ended in 2021.</div>
+          </div>
+          <img src="https://raw.githubusercontent.com/mdhallman-bot/9-11/main/afghansitan-invasion.jpg" alt="Afghanistan invasion" class="timeline-img">
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item-header">
+            <div class="timeline-date">Oct 26, 2001</div>
+            <div class="timeline-content"><strong>PATRIOT Act becomes law</strong> — A new law gave the government more power to watch people's phone calls, emails, and records. It passed very quickly — many in Congress said they did not have time to read it.</div>
+          </div>
+          <img src="https://raw.githubusercontent.com/mdhallman-bot/9-11/main/Patriot-Act.jpg" alt="PATRIOT Act signing" class="timeline-img">
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item-header">
+            <div class="timeline-date">Nov 2001</div>
+            <div class="timeline-content"><strong>Homeland Security created</strong> — The government created a new agency to keep the country safe. This led to new rules at airports (like removing your shoes and scanning your bags) and security alerts across the country.</div>
+          </div>
+          <img src="https://raw.githubusercontent.com/mdhallman-bot/9-11/main/homeland-security.jpg" alt="Department of Homeland Security" class="timeline-img">
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-item-header">
+            <div class="timeline-date">March 20, 2003</div>
+            <div class="timeline-content"><strong>US invades Iraq</strong> — President Bush said Iraq had dangerous weapons and was connected to al-Qaeda. Both turned out to be false. The war lasted until 2011. More than 4,400 American soldiers and hundreds of thousands of Iraqi civilians died.</div>
+          </div>
+          <img src="https://raw.githubusercontent.com/mdhallman-bot/9-11/main/iraq.jpg" alt="Iraq invasion" class="timeline-img">
+        </div>
+      </div>
+
+      <p class="prompt">Look at the timeline. What did the US do after 9/11? What were they afraid of?</p>
+      <p class="stem">After 9/11, the US… &nbsp;/&nbsp; I notice that… &nbsp;/&nbsp; I think the US was afraid of…</p>
+      <textarea id="response_analysis" rows="3" placeholder="After 9/11, the US decided to…"></textarea>
+
+    </div>
+  </div>
+
+  <!-- SECTION 5: SURVEILLANCE & CIVIL LIBERTIES -->
+  <div class="section">
+    <div class="section-header forest">
+      <div class="section-num">5</div>
+      <div class="section-title-block">
+        <div class="section-label">Civil Liberties · 20 minutes</div>
+        <div class="section-title">Security vs. Freedom — The PATRIOT Act</div>
+      </div>
+      <div class="section-time">~20 min</div>
+    </div>
+    <div class="section-body">
+
+      <div class="vocab-gloss"><span class="key-word">surveillance</span> = watching people; collecting information about what they do</div>
+      <div class="vocab-gloss"><span class="key-word">privacy</span> = the right to keep your personal information and actions to yourself</div>
+      <div class="vocab-gloss"><span class="key-word">security</span> = being safe from danger or attacks</div>
+      <p style="font-size:0.92rem; margin-bottom:1rem;">After 9/11, the government said it needed new powers to stop future attacks. The <strong>PATRIOT Act</strong> (2001) gave the government new powers to watch people. This raised a big question: <strong>How much privacy should Americans give up to stay safe?</strong></p>
+
+      <p style="font-weight:600; margin-bottom:0.6rem; color:#1e4d2b;">What the PATRIOT Act Allowed</p>
+
+      <div class="provision-grid">
+        <div class="provision-card">
+          <h4>📞 Phone &amp; Internet</h4>
+          <p>The government can listen to phone calls and read emails more easily than before — with fewer rules to follow.</p>
+        </div>
+        <div class="provision-card">
+          <h4>📚 Library &amp; Business Records</h4>
+          <p>The FBI can secretly ask for your library records or other personal records. They do not have to tell you they are doing this.</p>
+        </div>
+        <div class="provision-card">
+          <h4>🏠 Secret Home Searches</h4>
+          <p>The government can search your home and wait months before telling you. You may not know your home was searched right away.</p>
+        </div>
+        <div class="provision-card">
+          <h4>🚫 Secret Demands</h4>
+          <p>The FBI can demand information from companies without a judge's approval. The company cannot legally tell anyone about the request.</p>
+        </div>
+      </div>
+
+      <div class="discussion-prompt" style="margin-top:1rem;">
+        <strong>2013 — A Secret is Revealed:</strong> A man named Edward Snowden worked for the US government. He discovered that the government was secretly collecting phone records from <em>every American</em> — not just people suspected of being terrorists. This also included information from Google, Facebook, and Apple. Snowden made this public, and many Americans were shocked.
+      </div>
+
+      <p class="prompt">Where do you stand? Move the slider to show your opinion:</p>
+
+      <div class="scale-container">
+        <div class="scale-label">
+          <span>Safety first — I will give up some privacy to stay safe</span>
+          <span>Freedom first — Privacy is a right; the government should not take it</span>
+        </div>
+        <input type="range" id="scale" min="1" max="10" value="5" oninput="document.getElementById('scaleVal').textContent = this.value">
+        <div class="scale-value" id="scaleVal">5</div>
+      </div>
+
+      <p class="prompt" style="margin-top:0.8rem;">Explain your choice. Why did you pick that number?</p>
+      <p class="stem">I chose ___ because… &nbsp;/&nbsp; I think safety / freedom is more important because…</p>
+      <textarea id="scale_explain" rows="3" placeholder="I chose this number because…"></textarea>
+
+      <hr class="divider">
+
+      <p style="font-weight:600; font-size:0.92rem; margin-bottom:0.5rem; color:#1e4d2b;">The Fourth Amendment — A Right That Protects You</p>
+      <div class="source-box">
+        <div class="source-label">The Fourth Amendment — US Constitution (1791)</div>
+        <div class="source-text">"The right of the people to be <strong>secure</strong> in their persons, houses, papers, and effects, against <strong>unreasonable searches and seizures</strong>, shall not be violated, and no <strong>Warrants</strong> shall issue, but upon <strong>probable cause</strong>..."</div>
+        <div class="source-cite">— Fourth Amendment, United States Constitution</div>
+        <div style="margin-top:0.6rem; display:grid; grid-template-columns:1fr 1fr; gap:0.3rem; font-size:0.8rem;">
+          <div style="background:#fff8e1; padding:0.3rem 0.5rem; border-radius:2px;"><strong>secure</strong> = protected; safe from being watched or searched</div>
+          <div style="background:#fff8e1; padding:0.3rem 0.5rem; border-radius:2px;"><strong>unreasonable search</strong> = searching someone without a good reason</div>
+          <div style="background:#fff8e1; padding:0.3rem 0.5rem; border-radius:2px;"><strong>warrant</strong> = official permission from a judge to search someone</div>
+          <div style="background:#fff8e1; padding:0.3rem 0.5rem; border-radius:2px;"><strong>probable cause</strong> = a real reason to believe someone did something wrong</div>
+        </div>
+      </div>
+
+      <div class="simplified-note">📌 The 4th Amendment says: the government needs a good reason AND a judge's permission before it can search your things. Think about the PATRIOT Act provisions above. Do they follow these rules?</div>
+
+      <p class="prompt">Do you think the PATRIOT Act breaks the rules of the Fourth Amendment? Use ONE provision from above and ONE word from the amendment in your answer.</p>
+      <p class="stem">I think the PATRIOT Act does / does not follow the Fourth Amendment because… &nbsp;/&nbsp; The provision about ___ breaks the rule against "unreasonable searches" because…</p>
+      <textarea id="fourth_amendment" rows="4" placeholder="I think the PATRIOT Act does / does not follow the Fourth Amendment because…"></textarea>
+
+    </div>
+  </div>
+
+  <!-- SECTION 6: EXIT TICKET -->
+  <div class="section">
+    <div class="section-header red">
+      <div class="section-num">6</div>
+      <div class="section-title-block">
+        <div class="section-label">Exit Ticket · 10 minutes</div>
+        <div class="section-title">Return to the Beginning</div>
+      </div>
+      <div class="section-time">~10 min</div>
+    </div>
+    <div class="section-body">
+
+      <p style="font-size:0.92rem; margin-bottom:1rem;">At the beginning of class, you wrote what you <em>thought</em> you knew. Now you have read primary sources and studied the topic. Answer the same question again — this time use what you learned.</p>
+
+      <div class="word-bank">
+        <div class="word-bank-label">💡 Word Bank — use these in your answer</div>
+        <div class="word-bank-words">
+          <span class="wb-word">soldiers</span><span class="wb-word">Saudi Arabia</span><span class="wb-word">Israel</span>
+          <span class="wb-word">Iraq</span><span class="wb-word">foreign policy</span><span class="wb-word">religion</span>
+          <span class="wb-word">grievance</span><span class="wb-word">fatwa</span><span class="wb-word">attacked</span>
+          <span class="wb-word">because</span><span class="wb-word">according to</span>
+        </div>
+      </div>
+
+      <p style="font-weight:600; font-size:0.95rem; margin-bottom:0.3rem; color:var(--blue);">Final answer: Why did Osama bin Laden attack the United States?</p>
+      <p class="helper-text">Write 2–3 sentences. Use at least ONE reason from the table in Section 3. Use evidence — not just your opinion.</p>
+      <p class="stem">Osama bin Laden attacked the United States because… &nbsp;/&nbsp; According to the sources, bin Laden was angry about… &nbsp;/&nbsp; One of his reasons was…</p>
+      <textarea id="exit_final" rows="5" placeholder="Osama bin Laden attacked the United States because…"></textarea>
+
+      <hr class="divider">
+
+      <p class="prompt">What is the most important thing you learned today?</p>
+      <p class="stem">Today I learned that… &nbsp;/&nbsp; I did not know that…</p>
+      <textarea id="exit_learned" rows="2" placeholder="Today I learned that…"></textarea>
+
+      <p class="prompt" style="margin-top:0.8rem;">What question do you still have?</p>
+      <p class="stem">I still wonder… &nbsp;/&nbsp; I want to know more about…</p>
+      <textarea id="exit_question" rows="2" placeholder="I still wonder…"></textarea>
+
+    </div>
+  </div>
+
+</main>
+
+<div class="save-bar">
+  <span class="save-status" id="saveStatus">Saved</span>
+  <button class="btn btn-pdf" onclick="printPDF()">Export PDF</button>
+</div>
+
+<script>
+  const SAVE_KEY = '911_lesson_sheltered';
+
+  // All gradeable textarea fields (min 10 chars each for completion credit)
+  const gradeableFields = [
+    'video_events','video_reaction','video_question',
+    'analysis1','analysis2','analysis3',
+    'response_analysis',
+    'scale_explain','fourth_amendment',
+    'exit_final','exit_learned','exit_question'
+  ];
+
+  // All saved fields (including name/period/brainstorm which aren't graded)
+  const allFields = [
+    'studentName','period','dateField',
+    'b1','b2','b3','b4',
+    ...gradeableFields
+  ];
+  const checkboxes = ['src_family','src_school','src_news','src_movies','src_notsure'];
+  const MIN_CHARS = 10;
+
+  function calcScore() {
+    let completed = 0;
+    gradeableFields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.value.trim().length >= MIN_CHARS) completed++;
+    });
+    const total = gradeableFields.length;
+    const pct = Math.round((completed / total) * 100);
+    return { completed, total, pct };
+  }
+
+  function updateScoreBanner() {
+    const { completed, total, pct } = calcScore();
+    const banner = document.getElementById('scoreBanner');
+    const main = document.getElementById('scoreMain');
+    const detail = document.getElementById('scoreDetail');
+    const name = document.getElementById('studentName').value.trim() || 'Student';
+    main.textContent = `Completion: ${pct}%  (${completed}/${total} responses)`;
+    detail.textContent = `${name} · 9/11 and Its Aftermath · Graded for completion (min. ${MIN_CHARS} characters per response)`;
+    banner.classList.toggle('incomplete', pct < 100);
+  }
+
+  function saveData() {
+    const data = {};
+    allFields.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) data[id] = el.value;
+    });
+    checkboxes.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) data[id] = el.checked;
+    });
+    data['scale'] = document.getElementById('scale').value;
+    localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    updateScoreBanner();
+    const s = document.getElementById('saveStatus');
+    s.textContent = 'Saved ✓';
+    s.classList.add('visible');
+    setTimeout(() => s.classList.remove('visible'), 2000);
+  }
+
+  function loadData() {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      allFields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && data[id] !== undefined) el.value = data[id];
+      });
+      checkboxes.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && data[id] !== undefined) el.checked = data[id];
+      });
+      if (data['scale']) {
+        document.getElementById('scale').value = data['scale'];
+        document.getElementById('scaleVal').textContent = data['scale'];
+      }
+    } catch(e) {}
+    updateScoreBanner();
+  }
+
+  let debounceTimer;
+  function debouncedSave() {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(saveData, 600);
+  }
+
+  allFields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', debouncedSave);
+  });
+  checkboxes.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', debouncedSave);
+  });
+  document.getElementById('scale').addEventListener('input', debouncedSave);
+
+  function printPDF() {
+    saveData();
+    updateScoreBanner();
+    // Force banner visible for print
+    document.getElementById('scoreBanner').style.display = 'flex';
+    window.print();
+    document.getElementById('scoreBanner').style.display = '';
+  }
+
+  loadData();
+</script>
+</body>
+</html>
